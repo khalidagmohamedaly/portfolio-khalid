@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalid Ag Mohamed Aly | IA & Politiques Numériques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --card: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #c8f542;
+      --accent2: #38bdf8;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9,9,11,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #09090b !important;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,245,66,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,245,66,0.08);
+      border: 1px solid rgba(200,245,66,0.2);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      width: fit-content;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      max-width: 900px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #09090b;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+    .hero-stats {
+      margin-top: 64px;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .about-avatar {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), #7df3a0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #09090b;
+      margin-bottom: 24px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .about-text strong { color: var(--text); font-weight: 500; }
+
+    .about-tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .tag.accent { background: rgba(200,245,66,0.08); border-color: rgba(200,245,66,0.2); color: var(--accent); }
+
+    .info-list { display: flex; flex-direction: column; gap: 16px; }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-key { font-size: 0.82rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .info-val { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .skill-card:hover {
+      border-color: rgba(200,245,66,0.3);
+      transform: translateY(-4px);
+    }
+
+    .skill-icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .skill-item {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--surface); }
+
+    .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      padding-top: 4px;
+      line-height: 1.4;
+    }
+    .exp-date strong { display: block; color: var(--accent); font-weight: 600; margin-bottom: 4px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .exp-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .exp-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .exp-tag {
+      background: rgba(200,245,66,0.06);
+      border: 1px solid rgba(200,245,66,0.15);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .proj-card:hover {
+      border-color: rgba(200,245,66,0.3);
+      transform: translateY(-6px);
+    }
+
+    .proj-top {
+      padding: 32px 28px 24px;
+      flex: 1;
+    }
+
+    .proj-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .proj-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .proj-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .proj-bottom {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .proj-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+    .proj-stack span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .proj-link {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s;
+    }
+    .proj-link:hover { opacity: 0.7; }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications { background: var(--surface); }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: rgba(56,189,248,0.3); }
+
+    .cert-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent2);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .cert-org { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .cert-items { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .cert-item {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border-left: 2px solid var(--accent2);
+      line-height: 1.3;
+    }
+
+    /* ── IMPACT ── */
+    #impact { background: var(--bg); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .impact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .impact-card:hover { transform: translateY(-4px); }
+    .impact-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+    .impact-card::before {
+      content: attr(data-icon);
+      position: absolute;
+      right: 24px; top: 20px;
+      font-size: 3rem;
+      opacity: 0.15;
+    }
+
+    .impact-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .impact-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .impact-label strong { color: var(--text); display: block; font-size: 1rem; margin-bottom: 4px; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s;
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item:hover { transform: translateX(4px); }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(200,245,66,0.08);
+      border: 1px solid rgba(200,245,66,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info { flex: 1; }
+    .contact-info small { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .contact-info span { display: block; font-size: 0.9rem; margin-top: 2px; }
+
+    .contact-arrow { color: var(--muted); font-size: 0.9rem; }
+
+    .quote-block {
+      border-left: 3px solid var(--accent);
+      padding: 24px 28px;
+      background: rgba(200,245,66,0.04);
+      border-radius: 0 16px 16px 0;
+      margin-top: 32px;
+    }
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .quote-author {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .about-grid, .contact-wrapper, .impact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .impact-card.large { grid-column: auto; display: flex; flex-direction: column; }
+      .exp-item { grid-template-columns: 1fr; gap: 8px; }
+      footer { padding: 24px; }
+      .hero-stats { gap: 28px; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KHALID<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-badge">Disponible pour opportunités 2025</div>
+
+  <h1>
+    IA & Politiques<br/>
+    <em>Numériques</em><br/>
+    Khalid Ag Mohamed Aly
+  </h1>
+
+  <p class="hero-sub">
+    Expert émergent à l'intersection de l'Intelligence Artificielle et des Sciences Politiques. Gouvernance algorithmique, souveraineté numérique, cybersécurité — <strong>où la technologie rencontre la diplomatie du futur.</strong>
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">
+      Voir mes projets →
+    </a>
+    <a href="mailto:alansarymohamed38@gmail.com" class="btn-outline">
+      📧 Me contacter
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">100+</span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">Projets déployés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">Apprenants formés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Langues parlées</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">À propos de moi</p>
+  <h2 class="section-title reveal">Un profil hybride rare</h2>
+  <p class="section-desc reveal">Combinant rigueur analytique, compétences techniques et vision géopolitique pour concevoir des politiques numériques responsables.</p>
+
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <div class="about-avatar">K.</div>
+      <p class="about-text">
+        Étudiant en <strong>Sciences Politiques à l'Université Centrale de Tunis</strong> (spécialisation Relations Internationales & Diplomatie Numérique), avec une licence validée en <strong>Intelligence Artificielle</strong> à l'Université Africaine de Développement de Niamey.<br/><br/>
+        Auteur de <strong>"L'Éthique de l'IA en 2025"</strong> (236 pages, Éditions Universitaires Européennes). Fondateur de <strong>Karal Academy</strong>, initiative éducative touchant 200+ jeunes d'Afrique de l'Ouest à la littératie numérique.<br/><br/>
+        Fellow <strong>Harvard Aspire Institute</strong> & <strong>FXB Climate Advocates</strong>.
+      </p>
+      <div class="about-tags">
+        <span class="tag accent">Gouvernance IA</span>
+        <span class="tag accent">Souveraineté Numérique</span>
+        <span class="tag accent">EU AI Act</span>
+        <span class="tag">UNESCO</span>
+        <span class="tag">Cybersécurité</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Climate Policy</span>
+        <span class="tag">Tech for Good</span>
+      </div>
+    </div>
+
+    <div class="about-card reveal">
+      <div class="info-list">
+        <div class="info-item">
+          <span class="info-key">Localisation</span>
+          <span class="info-val">📍 Tunis, Tunisie</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">Formation</span>
+          <span class="info-val">Sc. Po — Université Centrale</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">Langues</span>
+          <span class="info-val">🇫🇷 C2 · 🇺🇸 C1 · 🇪🇸 B2 · Tamasheq</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">Mobilité</span>
+          <span class="info-val">Internationale ✓ Permis B</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">Recherche</span>
+          <span class="info-val">Stage ou Alternance 2025</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">Portfolio</span>
+          <span class="info-val">khalidalansary.vercel.app</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">LinkedIn</span>
+          <span class="info-val">khalid-ag-mohamed-aly</span>
+        </div>
+        <div class="info-item">
+          <span class="info-key">GitHub</span>
+          <span class="info-val">@khalidagmohamedaly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Expertise technique</p>
+  <h2 class="section-title reveal">Compétences clés</h2>
+  <p class="section-desc reveal">Un spectre technique couvrant IA, cybersécurité, développement et gouvernance numérique.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <h3>Intelligence Artificielle</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Machine Learning supervisé/non-supervisé, Deep Learning, Computer Vision, Prompt Engineering.</p>
+      <div class="skill-items">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">TensorFlow</span>
+        <span class="skill-item">Scikit-learn</span>
+        <span class="skill-item">Keras</span>
+        <span class="skill-item">NLP</span>
+        <span class="skill-item">Transformers</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛡️</div>
+      <h3>Cybersécurité</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">SIEM, détection de menaces, analyse d'incidents, forensique numérique, chiffrement AES-256.</p>
+      <div class="skill-items">
+        <span class="skill-item">MITRE ATT&CK</span>
+        <span class="skill-item">OWASP</span>
+        <span class="skill-item">Elasticsearch</span>
+        <span class="skill-item">Kibana</span>
+        <span class="skill-item">Forensique</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3>Data Science & BI</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Pipelines ETL, dashboards analytiques, visualisation avancée, aide à la décision.</p>
+      <div class="skill-items">
+        <span class="skill-item">Pandas</span>
+        <span class="skill-item">Power BI</span>
+        <span class="skill-item">Streamlit</span>
+        <span class="skill-item">Plotly</span>
+        <span class="skill-item">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <h3>Développement Web & Mobile</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Applications full-stack réactives, développement mobile Android, interfaces modernes.</p>
+      <div class="skill-items">
+        <span class="skill-item">React</span>
+        <span class="skill-item">Vue.js</span>
+        <span class="skill-item">Node.js</span>
+        <span class="skill-item">Android SDK</span>
+        <span class="skill-item">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud & DevOps</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Déploiement scalable, containerisation, monitoring en temps réel.</p>
+      <div class="skill-items">
+        <span class="skill-item">AWS</span>
+        <span class="skill-item">Azure</span>
+        <span class="skill-item">Docker</span>
+        <span class="skill-item">Netlify</span>
+        <span class="skill-item">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚖️</div>
+      <h3>Gouvernance & Politiques IA</h3>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Éthique algorithmique, EU AI Act, UNESCO, régulation technologique, souveraineté numérique.</p>
+      <div class="skill-items">
+        <span class="skill-item">EU AI Act</span>
+        <span class="skill-item">Éthique IA</span>
+        <span class="skill-item">Droit International</span>
+        <span class="skill-item">Géopolitique</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Parcours professionnel</p>
+  <h2 class="section-title reveal">Expériences</h2>
+  <p class="section-desc reveal">Stages dans des programmes d'excellence internationaux, tous en remote, 2025.</p>
+
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Août–Oct. 2025</strong>
+        Télétravail · Remote
+      </div>
+      <div class="exp-content">
+        <h3>Stagiaire Data Science & Analytics</h3>
+        <p class="exp-company">Future Interns Fellowship Program</p>
+        <p class="exp-desc">Développement de pipelines ETL (Python) et dashboards Power BI pour l'aide à la décision stratégique. Analyse de données e-commerce et campagnes publicitaires avec calcul de KPIs, ROI, CTR et analyse de sentiment NLP.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">ETL</span>
+          <span class="exp-tag">NLP</span>
+          <span class="exp-tag">Pandas</span>
+          <span class="exp-tag">Streamlit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Août–Sept. 2025</strong>
+        Télétravail · Remote
+      </div>
+      <div class="exp-content">
+        <h3>Stagiaire Analyste Cybersécurité</h3>
+        <p class="exp-company">Future Interns Fellowship Program</p>
+        <p class="exp-desc">Conception d'un moteur de détection de menaces SIEM avec Machine Learning. Implémentation Elasticsearch/Kibana pour monitoring temps réel. Cartographie des attaques selon MITRE ATT&CK (T1059, T1078) et OWASP Top 10. Développement de 3 systèmes de sécurité critiques : scanner vulnérabilités, chiffrement AES-256, détection APT.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">SIEM</span>
+          <span class="exp-tag">MITRE ATT&CK</span>
+          <span class="exp-tag">OWASP</span>
+          <span class="exp-tag">AES-256</span>
+          <span class="exp-tag">Elasticsearch</span>
+          <span class="exp-tag">Forensique</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>Juil.–Sept. 2025</strong>
+        Télétravail · Remote
+      </div>
+      <div class="exp-content">
+        <h3>Ingénieur ML & Prompt Engineering</h3>
+        <p class="exp-company">Prodigy InfoTech + Elevvo + Future Interns</p>
+        <p class="exp-desc">Optimisation de modèles NLP (précision 87%) via Scikit-learn et Transformers. Systèmes de génération de contenu via LLM (GPT-4). CNN sur CIFAR-10 (87% accuracy). Développement Android SDK et applications Streamlit. Leadership d'équipe Agile (5 membres).</p>
+        <div class="exp-tags">
+          <span class="exp-tag">TensorFlow</span>
+          <span class="exp-tag">Keras</span>
+          <span class="exp-tag">LLM</span>
+          <span class="exp-tag">GPT-4</span>
+          <span class="exp-tag">Android</span>
+          <span class="exp-tag">Agile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">
+        <strong>2023–Présent</strong>
+        International · Remote
+      </div>
+      <div class="exp-content">
+        <h3>Fondateur & Architecte Solutions IA</h3>
+        <p class="exp-company">Karal Academy · Projets Personnels</p>
+        <p class="exp-desc">Fondateur de Karal Academy (200+ participants formés). Création du premier modèle IA en langue Tamasheq pour la préservation culturelle. Développement d'AI Diplomacy Lab, KaralCV Platform (150+ utilisateurs), AdvocaAI et autres plateformes à impact sociétal. Auteur de "L'Éthique de l'IA en 2025".</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Éducation IA</span>
+          <span class="exp-tag">Tamasheq AI</span>
+          <span class="exp-tag">Social Impact</span>
+          <span class="exp-tag">Auteur</span>
+          <span class="exp-tag">ODD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Réalisations</p>
+  <h2 class="section-title reveal">Projets phares</h2>
+  <p class="section-desc reveal">Des solutions concrètes à l'intersection de l'IA, de la diplomatie et du développement durable.</p>
+
+  <div class="projects-grid">
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(200,245,66,0.1);">🤝</div>
+        <h3>AI Diplomacy Lab</h3>
+        <p class="proj-desc">Plateforme d'analyse géopolitique par traitement automatique du langage. Analyse des discours ONU, détection de patterns diplomatiques, visualisation des tensions internationales en temps réel.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>NLP</span><span>Python</span><span>React</span>
+        </div>
+        <a href="https://ai-diplomacylab.lovable.app" class="proj-link" target="_blank">Live →</a>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(56,189,248,0.1);">🗣️</div>
+        <h3>Tamasheq AI Tutor</h3>
+        <p class="proj-desc">Premier modèle NLP en langue Tamasheq pour la préservation culturelle des peuples Touaregs. +60% de représentation numérique pour une langue autochtone marginalisée.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>NLP</span><span>Transformers</span><span>Mobile</span>
+        </div>
+        <a href="#" class="proj-link">Projet →</a>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(139,92,246,0.1);">⚖️</div>
+        <h3>AdvocaAI</h3>
+        <p class="proj-desc">Plateforme d'assistance juridique alimentée par l'IA démocratisant l'accès à la justice en Afrique de l'Ouest. Interface multilingue incluant le français, l'arabe et les langues locales.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>LLM</span><span>React</span><span>Node.js</span>
+        </div>
+        <a href="#" class="proj-link">Projet →</a>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(34,197,94,0.1);">🌍</div>
+        <h3>Green Geo AI</h3>
+        <p class="proj-desc">Système d'intelligence géographique pour le monitoring environnemental et la lutte contre le changement climatique. Analyse satellite, détection d'anomalies écologiques.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>Computer Vision</span><span>GIS</span><span>Python</span>
+        </div>
+        <a href="#" class="proj-link">Projet →</a>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(251,191,36,0.1);">🎓</div>
+        <h3>Karal Academy</h3>
+        <p class="proj-desc">Initiative éducative formant les jeunes d'Afrique de l'Ouest à l'alphabétisation IA, cybersécurité et éthique numérique. 200+ participants formés, programme structuré en 8 modules.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>EdTech</span><span>IA</span><span>Impact</span>
+        </div>
+        <a href="#" class="proj-link">Découvrir →</a>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-icon" style="background:rgba(239,68,68,0.1);">📊</div>
+        <h3>Geopolitics Dashboard</h3>
+        <p class="proj-desc">Dashboard d'analyse et visualisation géopolitique en temps réel pour décideurs et analystes. Agrégation de données provenant de sources onusiennes, médias internationaux et signaux diplomatiques.</p>
+      </div>
+      <div class="proj-bottom">
+        <div class="proj-stack">
+          <span>Plotly</span><span>React</span><span>API</span>
+        </div>
+        <a href="#" class="proj-link">Projet →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label reveal">Accréditations</p>
+  <h2 class="section-title reveal">100+ certifications</h2>
+  <p class="section-desc reveal">Institutions académiques de prestige mondial, organisations internationales et leaders technologiques.</p>
+
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <div class="cert-num">22</div>
+      <div class="cert-org">Climat & Humanitaire</div>
+      <div class="cert-items">
+        <div class="cert-item">Mastering International Climate Negotiations — UNITAR</div>
+        <div class="cert-item">Climate Change, Peace & Security — UNITAR</div>
+        <div class="cert-item">Children & Climate Change — UNICEF</div>
+        <div class="cert-item">Child Protection for UN Military — POTI</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-num">18</div>
+      <div class="cert-org">Cybersécurité</div>
+      <div class="cert-items">
+        <div class="cert-item">Security Principles — ISC² via Coursera</div>
+        <div class="cert-item">Network Security — Palo Alto Networks</div>
+        <div class="cert-item">Computer Forensics — Infosec Institute</div>
+        <div class="cert-item">Foundations of Cybersecurity — KSU</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-num">15</div>
+      <div class="cert-org">Business & Management</div>
+      <div class="cert-items">
+        <div class="cert-item">Agile Project Management — Google</div>
+        <div class="cert-item">Negotiation Fundamentals — ESSEC</div>
+        <div class="cert-item">Data Science & Analytics — HP LIFE</div>
+        <div class="cert-item">Project Management — PMI</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-num">12</div>
+      <div class="cert-org">Intelligence Artificielle</div>
+      <div class="cert-items">
+        <div class="cert-item">ISO/IEC 42001:2023 AI Management — Alison</div>
+        <div class="cert-item">AI For Everyone — DeepLearning.AI (Andrew Ng)</div>
+        <div class="cert-item">Prompt Engineering — Vanderbilt University</div>
+        <div class="cert-item">Deep Learning for Business — Yonsei University</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-num">6</div>
+      <div class="cert-org">Droit International</div>
+      <div class="cert-items">
+        <div class="cert-item">International Humanitarian Law — Leiden</div>
+        <div class="cert-item">International Criminal Law — Case Western</div>
+        <div class="cert-item">Introduction to American Law — UPenn</div>
+      </div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-num">+27</div>
+      <div class="cert-org">Institutions : Harvard · MIT · Yale · Stanford · IBM · Google · Cisco · AWS · SOAS London</div>
+      <div class="cert-items">
+        <div class="cert-item">Fellow — Harvard Aspire Institute</div>
+        <div class="cert-item">FXB Climate Advocates Fellow</div>
+        <div class="cert-item">100+ certifications au total (SOAS, ESSEC, UN CC:Learn)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <p class="section-label reveal">Impact sociétal</p>
+  <h2 class="section-title reveal">Technologie & Développement Durable</h2>
+  <p class="section-desc reveal">Tous mes projets intègrent une dimension d'impact positif alignée sur les ODD des Nations Unies.</p>
+
+  <div class="impact-grid">
+    <div class="impact-card reveal" data-icon="🎓">
+      <div class="impact-num">200+</div>
+      <div class="impact-label">
+        <strong>Apprenants formés</strong>
+        Via Karal Academy — alphabétisation IA, cybersécurité et éthique numérique pour les jeunes d'Afrique de l'Ouest.
+      </div>
+    </div>
+
+    <div class="impact-card reveal" data-icon="📖">
+      <div class="impact-num">236</div>
+      <div class="impact-label">
+        <strong>Pages publiées</strong>
+        "L'Éthique de l'IA en 2025" — Éditions Universitaires Européennes. Analyse des impacts sociopolitiques de l'IA avec focus Afrique/monde arabe.
+      </div>
+    </div>
+
+    <div class="impact-card large reveal" data-icon="🌍">
+      <div>
+        <div class="impact-num">150+</div>
+        <div class="impact-label">
+          <strong>Utilisateurs actifs</strong>
+          KaralCV Platform — système de CV dynamique déployé et utilisé par des professionnels.
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;font-weight:300;">
+          Engagement actif pour la <strong style="color:var(--text)">préservation culturelle numérique</strong> (Tamasheq AI), la <strong style="color:var(--text)">justice algorithmique</strong> (AdvocaAI) et la <strong style="color:var(--text)">transition écologique</strong> (Green Geo AI).<br/><br/>
+          Contributeur Open Source. Promoteur de l'innovation inclusive et des technologies environnementales en Afrique subsaharienne.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Travaillons ensemble</p>
+  <h2 class="section-title reveal">Me contacter</h2>
+  <p class="section-desc reveal">Disponible immédiatement pour des opportunités en gouvernance IA, politiques numériques, cybersécurité et innovation.</p>
+
+  <div class="contact-wrapper">
+    <div>
+      <div class="contact-card reveal">
+        <a href="mailto:alansarymohamed38@gmail.com" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-info">
+            <small>Email</small>
+            <span>alansarymohamed38@gmail.com</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="tel:+21651632336" class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-info">
+            <small>Téléphone (Tunisie)</small>
+            <span>+216 51 63 23 36</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/khalid-ag-mohamed-aly" class="contact-item" target="_blank">
+          <div class="contact-icon">💼</div>
+          <div class="contact-info">
+            <small>LinkedIn</small>
+            <span>khalid-ag-mohamed-aly</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://khalidalansary.vercel.app" class="contact-item" target="_blank">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-info">
+            <small>Portfolio</small>
+            <span>khalidalansary.vercel.app</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://github.com/khalidagmohamedaly" class="contact-item" target="_blank">
+          <div class="contact-icon">⚙️</div>
+          <div class="contact-info">
+            <small>GitHub</small>
+            <span>@khalidagmohamedaly</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="quote-block">
+        <p class="quote-text">"La technologie sans éthique est un risque. La politique sans technologie est incomplète."</p>
+        <p class="quote-author">— Khalid Ag Mohamed Aly</p>
+      </div>
+
+      <div style="margin-top:32px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px;">
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:16px;">Ce que je recherche</h3>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;font-weight:300;">
+          Un <strong style="color:var(--text)">stage ou alternance</strong> dans les domaines de la <strong style="color:var(--text)">gouvernance de l'IA</strong>, politiques numériques, think tanks technologiques, organisations internationales ou startups à impact social.
+        </p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="tag accent">Gouvernance IA</span>
+          <span class="tag accent">Politiques Publiques</span>
+          <span class="tag accent">Think Tank</span>
+          <span class="tag">ONG Technologique</span>
+          <span class="tag">Organisations Internationales</span>
+          <span class="tag">Cybersécurité</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">KHALID<span>.</span></a>
+  <ul class="footer-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p>© 2025 Khalid Ag Mohamed Aly · Tunis, Tunisie</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Staggered grid reveals
+  document.querySelectorAll('.skills-grid, .projects-grid, .cert-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(255,255,255,0.04)';
+    }
+  });
+</script>
+</body>
+</html>
